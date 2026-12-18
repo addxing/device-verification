@@ -1,8 +1,8 @@
 # Device Verification
 
-[![skills.sh](https://skills.sh/b/addxing/device-verification)](https://skills.sh/addxing/device-verification)
+English | [简体中文](README.zh.md)
 
-An agent skill for verifying mobile app changes on a real device or emulator. It guides agents through clean-build checks, core-flow testing, regression coverage, stability checks, UI and interaction validation, network and lifecycle scenarios, analytics verification, and evidence-based reporting.
+An Agent Skill that guides AI coding tools through testing mobile app changes on a real device or emulator.
 
 ## Install
 
@@ -10,44 +10,29 @@ An agent skill for verifying mobile app changes on a real device or emulator. It
 npx skills add addxing/device-verification
 ```
 
-### DeepSeek Harness
-
-This repo follows the DeepSeek Harness (DSH) Skill format. Clone it into a skills directory and it will be auto-discovered:
-
-```bash
-# User-level install (available in all projects)
-git clone https://github.com/addxing/device-verification ~/.dsh/skills/device-verification
-
-# Project-level install (current project only)
-git clone https://github.com/addxing/device-verification .dsh/skills/device-verification
-```
-
-DSH hot-reloads the skills directory after cloning; the skill becomes available in new sessions.
-
-Or install it as an official bundle plugin in one line (requires pnpm; restart the web app afterwards):
-
-```bash
-dsh plugin --profile web add "github:addxing/device-verification#main"
-```
-
 ## Usage
 
-Select this skill using your tool’s skill mechanism, or ask for it by name:
+Select the skill in your coding tool or ask for it by name:
 
 ```text
-Use the device-verification skill to verify this mobile app change on a connected device or emulator.
+Use the device-verification skill to test the changes in this build.
 ```
 
-## What It Does
+You can also specify a regression to check:
 
-This skill guides an agent to:
+```text
+Use device-verification to check that a draft survives an app restart and that retrying after a network failure sends it only once.
+```
 
-- verify that the installed build comes from the latest clean source
-- prefer a real device and fall back to an emulator when necessary
-- exercise the changed feature and high-risk edge cases
-- check stability, UI states, network behavior, lifecycle transitions, persistence, and analytics
-- record the test environment, reproduction steps, logs, screenshots, and unverified items
+## Verification Scope
+
+- Confirm that the installed build matches the current clean source. Prefer a real device and use an emulator if necessary.
+- Exercise the main flow, high-risk edge cases, and related features. Check that the original bug no longer occurs.
+- Check for crashes, freezes, and UI issues. Test network failures, app lifecycle changes, data persistence, and analytics where relevant.
+
+The agent reports which device or emulator it used, provides reproduction steps and logs or screenshots for failures, and lists anything it could not verify. If no device or emulator is available or the build cannot be verified, testing stops. A code review alone cannot establish that a test passed.
 
 ## Files
 
-- [SKILL.md](SKILL.md) - the full device verification workflow and acceptance criteria
+- [SKILL.md](SKILL.md): verification instructions and acceptance criteria in Chinese.
+- `README.md` and `README.zh.md`: English and Chinese usage guides.

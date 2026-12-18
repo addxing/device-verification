@@ -1,6 +1,8 @@
-# Device Verification
+# 移动端设备验收
 
-一个用于移动端代码变更验收的 AI 技能，指导代理在真机或模拟器上执行冒烟、自测、回归和上线前验收，并基于实际运行结果记录证据。
+[English](README.md) | 简体中文
+
+一个用于移动端验收的 Skill，指导支持 Agent Skills 的 AI 编程工具在真机或模拟器上验证新功能和缺陷修复。
 
 ## 安装
 
@@ -8,38 +10,29 @@
 npx skills add addxing/device-verification
 ```
 
-### DeepSeek Harness
+## 使用
 
-本仓库遵循 DeepSeek Harness（DSH）Skill 格式。将仓库克隆到 skills 目录后即可自动发现：
-
-```bash
-# 用户级安装（所有项目可用）
-git clone https://github.com/addxing/device-verification ~/.dsh/skills/device-verification
-
-# 项目级安装（仅当前项目可用）
-git clone https://github.com/addxing/device-verification .dsh/skills/device-verification
-```
-
-DSH 会在克隆后热加载 skills 目录，新会话即可使用该技能。
-
-## 用法
-
-通过工具的 skill 机制选择本技能，或直接按名称提出请求：
+在编程工具中选择本技能，或在对话中按名称指定：
 
 ```text
-使用 device-verification skill，在已连接的真机或模拟器上验收这次移动端改动。
+使用 device-verification 技能验收这个版本的改动。
 ```
 
-## 能力范围
+也可以指定具体的回归场景：
 
-本技能指导代理：
+```text
+使用 device-verification 验证重启应用后草稿是否保留，以及断网后重试是否会重复发送。
+```
 
-- 确认安装包来自最新的干净源码
-- 优先使用真机，无真机时使用模拟器
-- 覆盖改动主流程和高风险边界场景
-- 检查稳定性、UI 状态、网络行为、生命周期、持久化和埋点
-- 记录设备环境、复现路径、日志、截图以及未验证项
+## 验收内容
 
-## 文件
+- 确认安装包来自当前干净源码。优先使用真机，无真机时使用模拟器。
+- 跑通主流程，覆盖高风险边界和相关功能，确认原有缺陷不再复现。
+- 检查闪退、卡死和界面异常，按改动范围验证网络异常、生命周期、数据持久化和埋点。
 
-- [SKILL.md](SKILL.md) - 完整的设备验证流程和验收标准
+验收报告会注明使用的真机或模拟器，附上问题的复现步骤及日志或截图，并单列未验证项及原因。没有可用设备或无法确认安装包来源时，验收暂停，不凭代码审查结果判定测试通过。
+
+## 文件说明
+
+- [SKILL.md](SKILL.md)：设备验证流程和验收标准。
+- `README.md`、`README.zh.md`：英文和中文使用说明。
